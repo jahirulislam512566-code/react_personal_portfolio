@@ -1,0 +1,128 @@
+@import "tailwindcss";
+
+/* ========================
+   DARK MODE SETUP (Tailwind v4)
+   ======================== */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* ========================
+   THEME TOKENS (CSS Variables)
+   
+   ======================== */
+   html {
+  scroll-behavior: smooth;
+}
+
+@layer base {
+  :root {
+    /* Dark mode (default) */
+    --background: 15 23 42;     /* zinc-950 approx */
+    --foreground: 240 10 98;    /* near white */
+    --card: 24 24 27;           /* zinc-900 */
+    --surface: 39 39 42;        /* zinc-800 */
+    --primary: 165 243 252;     /* cyan-300 / teal accent - matches your Hero */
+    --primary-foreground: 15 23 42;
+    --muted: 63 63 70;          /* zinc-600 */
+    --muted-foreground: 161 161 170;
+    --radius: 0.75rem;
+  }
+
+  .dark {
+    /* Keep the same as :root since dark is default */
+  }
+
+  /* Light mode override */
+  .light {
+    --background: 255 255 255;
+    --foreground: 15 23 42;
+    --card: 249 250 251;
+    --surface: 243 244 246;
+    --primary: 45 212 191;      /* teal-500 */
+    --primary-foreground: 255 255 255;
+    --muted: 229 231 235;
+    --muted-foreground: 107 114 128;
+  }
+}
+
+/* ========================
+   GLOBAL BASE STYLES
+   ======================== */
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    color-scheme: dark;           /* Helps browser UI (scrollbars, inputs) */
+  }
+
+  body {
+    background-color: hsl(var(--background));
+    color: hsl(var(--foreground));
+    font-family: "Inter", system-ui, sans-serif;
+  }
+
+  .font-serif {
+    font-family: "Playfair Display", serif;
+  }
+}
+
+/* ========================
+   COMPONENT UTILITIES
+   ======================== */
+@layer components {
+  .card {
+    background-color: hsl(var(--card));
+    border-radius: var(--radius);
+    padding: 1.5rem;
+    box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);
+  }
+
+  .glass {
+    background: rgba(255, 255, 255, 0.06);
+    border-radius: var(--radius);
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+  }
+}
+
+/* ========================
+   UTILITIES & ANIMATIONS
+   ======================== */
+@layer utilities {
+  /* Fade in animation */
+  @keyframes fade-in {
+    from {
+      opacity: 0;
+      transform: translateY(20px);
+      filter: blur(8px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+      filter: blur(0);
+    }
+  }
+
+  .animate-fade-in {
+    animation: fade-in 0.7s ease-out forwards;
+  }
+
+  /* Simplified floating glow for skills */
+  @keyframes skill-float {
+    0%, 100% { transform: translateY(0); }
+    50%      { transform: translateY(-6px); }
+  }
+
+  .skill-float {
+    animation: skill-float 3s ease-in-out infinite;
+  }
+}
+
+/* Optional: Keep only if you really need these skill classes */
+.skill-animate {
+  animation: fade-in 0.6s ease forwards;
+}
